@@ -6,6 +6,10 @@
       </router-link>
       <div dir="ltr">
         <h1>Privacy Policy</h1>
+        <p class="fw-bold">
+          Operated by: SUNBULAT AL-HAYAT FOUNDATION FOR PUBLIC AND HEALTH SERVICES (مؤسسة سنبلة
+          الحياة للخدمات العامة والصحية) — Registration No. 1ML2112001 (Ref: 5092)
+        </p>
         <br />
         <p>
           Services means any products, services, content, features, technologies, or functions, and
@@ -83,10 +87,11 @@
           that your personal data may be accessed by unauthorized third parties.
         </p>
         <br />
-        <p>
-          9. Contact For any additional information or to exercise your rights, please contact our
-          team at info@sunbla.org.
-        </p>
+      <p>
+        9. Contact For any additional information or to exercise your rights, please contact
+        SUNBULAT AL-HAYAT FOUNDATION FOR PUBLIC AND HEALTH SERVICES at info@sunbulatalhayat.org, phone +964
+        785 404 1609, or at Al-Rasool Street, Old City, Al-Najaf, Iraq.
+      </p>
         <br />
         <p>
           10. Changes to this Policy We may update, upgrade, modify (partially and/or fully) this

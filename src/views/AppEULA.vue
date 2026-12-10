@@ -7,9 +7,9 @@
       <h1 class="fs-4 text-danger mb-4">اتفاقية ترخيص المستخدم النهائي (EULA) لمنصة سنبلة</h1>
       <h4 class="fs-6">
         اتفاقية ترخيص المستخدم النهائي هذه ("الاتفاقية") هي اتفاقية قانونية بينك (يشار إليها باسم
-        "أنت" أو "المستخدم النهائي") وبين مؤسسة سنبلة الحياة (يشار إليها باسم "نحن") لاستخدام تطبيق
-        "منصة سنبلة". عن طريق تثبيت أو استخدام التطبيق ، فإنك توافق على الالتزام بشروط وأحكام هذه
-        الاتفاقية.
+        "أنت" أو "المستخدم النهائي") وبين مؤسسة سنبلة الحياة للخدمات العامة والصحية (رقم التسجيل:
+        1ML2112001 / رقم الإجازة: 5092، ويشار إليها باسم "نحن") لاستخدام تطبيق "منصة سنبلة". عن طريق
+        تثبيت أو استخدام التطبيق ، فإنك توافق على الالتزام بشروط وأحكام هذه الاتفاقية.
       </h4>
       <div class="mt-4">
         <h4>1. منح الترخيص:</h4>
@@ -45,7 +45,7 @@
         <br />
         <p>
           باستخدام التطبيق ، فإنك توافق على جمع واستخدام ومشاركة بياناتك كما هو موضح في سياسة
-          الخصوصية الخاصة بنا https://sunbla.org/app/privacy.html. نحن ملتزمون بحماية خصوصيتك وضمان
+          الخصوصية الخاصة بنا https://sunbulatalhayat.org/#/app/privacy. نحن ملتزمون بحماية خصوصيتك وضمان
           أمن معلوماتك الشخصية.
         </p>
       </div>
@@ -95,7 +95,7 @@
         <br />
         <p>
           إذا كانت لديك أي أسئلة أو مخاوف بشأن هذه الاتفاقية ، فيرجى الاتصال بنا على
-          info@sunbla.org.
+          info@sunbulatalhayat.org.
         </p>
       </div>
       <div class="mt-4">
@@ -117,7 +117,7 @@
         <br />
         <p>
           إذا صادفت محتوى تعتقد أنه ينتهك هذه الإرشادات أو أي قوانين معمول بها ، فيرجى الإبلاغ عنه
-          من التطبيق على الفور أو الاتصال بنا على info@sunbla.org. نحتفظ بالحق في المراجعة واتخاذ
+          من التطبيق على الفور أو الاتصال بنا على info@sunbulatalhayat.org. نحتفظ بالحق في المراجعة واتخاذ
           الإجراءات المناسبة ، بما في ذلك إزالة أو تقييد الوصول إلى المحتوى ، وتعليق أو إنهاء
           الحسابات ، والإبلاغ عن الانتهاكات إلى سلطات إنفاذ القانون.
         </p>
@@ -182,9 +182,11 @@
       <h1 class="fs-4 text-danger mb-4">END-USER LICENSE AGREEMENT (EULA) FOR Sunbla Platform</h1>
       <h4 class="fs-6">
         This End-User License Agreement ("Agreement") is a legal agreement between you (referred to
-        as "you" or "End User") and Sunbulat-Alhayat (referred to as "we") for the use of “Sunbla
-        platform” software application ("App"). By installing or using the App, you agree to be
-        bound by the terms and conditions of this Agreement.
+        as "you" or "End User") and SUNBULAT AL-HAYAT FOUNDATION FOR PUBLIC AND HEALTH SERVICES
+        (Registration No. 1ML2112001 / Ref: 5092, Al-Rasool Street, Old City, Al-Najaf, Iraq,
+        referred to as "we") for the use of “Sunbla platform” software application ("App"). By
+        installing or using the App, you agree to be bound by the terms and conditions of this
+        Agreement.
       </h4>
       <div class="mt-4">
         <h4>1. Grant of License:</h4>
@@ -222,7 +224,7 @@
         <br />
         <p>
           By using the App, you agree to the collection, use, and sharing of your data as described
-          in our Privacy Policy https://sunbla.org/app/privacy.html. We are committed to protecting
+          in our Privacy Policy https://sunbulatalhayat.org/#/app/privacy. We are committed to protecting
           your privacy and ensuring the security of your personal information.
         </p>
       </div>
@@ -277,7 +279,7 @@
         <br />
         <p>
           If you have any questions or concerns about this Agreement, please contact us at
-          info@sunbla.org.
+          info@sunbulatalhayat.org.
         </p>
       </div>
       <div class="mt-4">
@@ -298,7 +300,7 @@
         <br />
         <p>
           If you come across content that you believe violates these guidelines or any applicable
-          laws, please report it from the app immediately or contact us at info@sunbla.org. We
+          laws, please report it from the app immediately or contact us at info@sunbulatalhayat.org. We
           reserve the right to review and take appropriate actions, including removing or
           restricting access to content, suspending or terminating accounts, and reporting
           violations to law enforcement authorities.

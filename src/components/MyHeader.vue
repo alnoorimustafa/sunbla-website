@@ -25,7 +25,7 @@
             </router-link>
             <router-link to="/about-us" class="text-decoration-none">
               <li class="nav-item">
-                <a class="nav-link">قصتنا</a>
+                <a class="nav-link">قصتنا | About</a>
               </li>
             </router-link>
             <router-link to="/projects" class="text-decoration-none">
@@ -42,7 +42,7 @@
           </ul>
           <router-link to="/contact-us" class="text-decoration-none">
             <div class="navbar-nav">
-              <a class="nav-link">تواصل</a>
+              <a class="nav-link">تواصل | Contact</a>
             </div>
           </router-link>
         </div>

@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "yarn@1.22.22",
   "scripts": {
-    "deploy": "vite build && echo sunbla.org > ./dist/CNAME && gh-pages -d dist",
+    "deploy": "vite build && echo sunbulatalhayat.org > ./dist/CNAME && gh-pages -d dist",
     "dev": "vite",
     "build": "run-p type-check build-only",
     "preview": "vite preview",
