@@ -70,7 +70,8 @@
               Iraq, General Secretariat for the Council of Ministers, NGO Directorate)
             </p>
             <p class="footer-detail mb-1">
-              <strong>Address:</strong> Al-Rasool Street, Old City, Al-Najaf, Iraq
+              <strong>Registered Address:</strong> House 50, Alley 1, Mahalla 214, Al-Rabita Street,
+              next to Al-Husseiniya Al-A'samiya, Al-Najaf 54001, Iraq
             </p>
             <p class="footer-detail mb-1">
               <strong>Phone:</strong>

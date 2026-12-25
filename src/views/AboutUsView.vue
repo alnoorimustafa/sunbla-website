@@ -5,8 +5,8 @@
     </router-link>
     <h1 class="text-center">قصتنا | About Us</h1>
     <p class="text-center text-secondary fs-5 mb-4">
-      مؤسسة سنبلة الحياة للخدمات العامة والصحية — SUNBULAT AL-HAYAT FOUNDATION FOR PUBLIC AND
-      HEALTH SERVICES
+      مؤسسة سنبلة الحياة للخدمات العامة والصحية — SUNBULAT AL-HAYAT FOUNDATION FOR PUBLIC AND HEALTH
+      SERVICES
     </p>
 
     <p>
@@ -62,8 +62,12 @@
         <div class="col-md-6">
           <p class="fs-6 my-1">
             <strong>Registered Address:</strong><br />
-            Al-Rasool Street, Old City, Al-Najaf, Iraq<br />
-            <span dir="rtl">النجف الأشرف - المدينة القديمة - شارع الرسول، العراق</span>
+            House 50, Alley 1, Mahalla 214, Al-Rabita Street, next to Al-Husseiniya Al-A'samiya,
+            Al-Najaf 54001, Iraq<br />
+            <span dir="rtl"
+              >النجف الأشرف، شارع الرابطة، مجاور الحسينية الأعسمية، دار 50، زقاق 1، محلة 214،
+              العراق</span
+            >
           </p>
           <p class="fs-6 my-2">
             <strong>Phone:</strong><br />

@@ -45,16 +45,17 @@
         <br />
         <p>
           باستخدام التطبيق ، فإنك توافق على جمع واستخدام ومشاركة بياناتك كما هو موضح في سياسة
-          الخصوصية الخاصة بنا https://sunbulatalhayat.org/privacy.html. نحن ملتزمون بحماية خصوصيتك وضمان
-          أمن معلوماتك الشخصية.
+          الخصوصية الخاصة بنا https://sunbulatalhayat.org/privacy.html. نحن ملتزمون بحماية خصوصيتك
+          وضمان أمن معلوماتك الشخصية.
         </p>
       </div>
       <div class="mt-4">
         <h4>5. الإنهاء:</h4>
         <br />
         <p>
-          يجوز للمؤسسة إنهاء هذه الاتفاقية في أي وقت ولأي سبب ، مع أو بدون إشعار. عند الإنهاء ، ينتهي
-          الترخيص الممنوح لك تلقائيًا ، ويتعين عليك على الفور التوقف عن جميع استخدامات التطبيق.
+          يجوز للمؤسسة إنهاء هذه الاتفاقية في أي وقت ولأي سبب ، مع أو بدون إشعار. عند الإنهاء ،
+          ينتهي الترخيص الممنوح لك تلقائيًا ، ويتعين عليك على الفور التوقف عن جميع استخدامات
+          التطبيق.
         </p>
       </div>
       <div class="mt-4">
@@ -117,8 +118,8 @@
         <br />
         <p>
           إذا صادفت محتوى تعتقد أنه ينتهك هذه الإرشادات أو أي قوانين معمول بها ، فيرجى الإبلاغ عنه
-          من التطبيق على الفور أو الاتصال بنا على info@sunbulatalhayat.org. نحتفظ بالحق في المراجعة واتخاذ
-          الإجراءات المناسبة ، بما في ذلك إزالة أو تقييد الوصول إلى المحتوى ، وتعليق أو إنهاء
+          من التطبيق على الفور أو الاتصال بنا على info@sunbulatalhayat.org. نحتفظ بالحق في المراجعة
+          واتخاذ الإجراءات المناسبة ، بما في ذلك إزالة أو تقييد الوصول إلى المحتوى ، وتعليق أو إنهاء
           الحسابات ، والإبلاغ عن الانتهاكات إلى سلطات إنفاذ القانون.
         </p>
       </div>
@@ -137,8 +138,8 @@
         <p>
           أنت وحدك المسؤول عن المحتوى الذي تحمّله أو تنشره أو تنقله عبر التطبيق. أنت توافق على عدم
           انتحال شخصية أي شخص أو كيان ، وتوافق على عدم استخدام التطبيق للترويج أو الانخراط في أي
-          أنشطة غير قانونية. تحتفظ المؤسسة بالحق في التحقيق واتخاذ الإجراءات القانونية المناسبة ضد أي
-          شخص ينتهك هذه الإرشادات أو يشارك في سلوك غير لائق.
+          أنشطة غير قانونية. تحتفظ المؤسسة بالحق في التحقيق واتخاذ الإجراءات القانونية المناسبة ضد
+          أي شخص ينتهك هذه الإرشادات أو يشارك في سلوك غير لائق.
         </p>
       </div>
       <div class="mt-4">
@@ -183,10 +184,10 @@
       <h4 class="fs-6">
         This End-User License Agreement ("Agreement") is a legal agreement between you (referred to
         as "you" or "End User") and SUNBULAT AL-HAYAT FOUNDATION FOR PUBLIC AND HEALTH SERVICES
-        (Registration No. 1ML2112001 / Ref: 5092, Al-Rasool Street, Old City, Al-Najaf, Iraq,
-        referred to as "we") for the use of “Sunbla platform” software application ("App"). By
-        installing or using the App, you agree to be bound by the terms and conditions of this
-        Agreement.
+        (Registration No. 1ML2112001 / Ref: 5092, Registered Address: House 50, Alley 1, Mahalla
+        214, Al-Rabita Street, next to Al-Husseiniya Al-A'samiya, Al-Najaf 54001, Iraq, referred to
+        as "we") for the use of “Sunbla platform” software application ("App"). By installing or
+        using the App, you agree to be bound by the terms and conditions of this Agreement.
       </h4>
       <div class="mt-4">
         <h4>1. Grant of License:</h4>
@@ -224,17 +225,17 @@
         <br />
         <p>
           By using the App, you agree to the collection, use, and sharing of your data as described
-          in our Privacy Policy https://sunbulatalhayat.org/privacy.html. We are committed to protecting
-          your privacy and ensuring the security of your personal information.
+          in our Privacy Policy https://sunbulatalhayat.org/privacy.html. We are committed to
+          protecting your privacy and ensuring the security of your personal information.
         </p>
       </div>
       <div class="mt-4">
         <h4>5. Termination:</h4>
         <br />
         <p>
-          The foundation may terminate this Agreement at any time for any reason, with or without notice.
-          Upon termination, the license granted to you shall automatically terminate, and you shall
-          immediately cease all use of the App.
+          The foundation may terminate this Agreement at any time for any reason, with or without
+          notice. Upon termination, the license granted to you shall automatically terminate, and
+          you shall immediately cease all use of the App.
         </p>
       </div>
       <div class="mt-4">
@@ -251,10 +252,10 @@
         <h4>7. Limitation of Liability:</h4>
         <br />
         <p>
-          In no event shall the foundation be liable for any indirect, incidental, special, consequential,
-          or punitive damages, or any loss of profits or revenues, whether incurred directly or
-          indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from
-          your use of the App.
+          In no event shall the foundation be liable for any indirect, incidental, special,
+          consequential, or punitive damages, or any loss of profits or revenues, whether incurred
+          directly or indirectly, or any loss of data, use, goodwill, or other intangible losses,
+          resulting from your use of the App.
         </p>
       </div>
       <div class="mt-4">
@@ -269,9 +270,9 @@
         <h4>9. Changes to this Agreement:</h4>
         <br />
         <p>
-          The foundation reserves the right to modify or amend this Agreement at any time. Changes will be
-          effective upon posting to the App or our website. Your continued use of the App after
-          changes to this Agreement constitutes your acceptance of the modified terms.
+          The foundation reserves the right to modify or amend this Agreement at any time. Changes
+          will be effective upon posting to the App or our website. Your continued use of the App
+          after changes to this Agreement constitutes your acceptance of the modified terms.
         </p>
       </div>
       <div class="mt-4">
@@ -300,8 +301,8 @@
         <br />
         <p>
           If you come across content that you believe violates these guidelines or any applicable
-          laws, please report it from the app immediately or contact us at info@sunbulatalhayat.org. We
-          reserve the right to review and take appropriate actions, including removing or
+          laws, please report it from the app immediately or contact us at info@sunbulatalhayat.org.
+          We reserve the right to review and take appropriate actions, including removing or
           restricting access to content, suspending or terminating accounts, and reporting
           violations to law enforcement authorities.
         </p>
@@ -321,9 +322,9 @@
         <p>
           You are solely responsible for the content you upload, post, or transmit through the App.
           You agree not to impersonate any person or entity, and you agree not to use the App to
-          promote or engage in any illegal activities. The foundation reserves the right to investigate and
-          take appropriate legal action against anyone who violates these guidelines or engages in
-          inappropriate conduct.
+          promote or engage in any illegal activities. The foundation reserves the right to
+          investigate and take appropriate legal action against anyone who violates these guidelines
+          or engages in inappropriate conduct.
         </p>
       </div>
       <div class="mt-4">

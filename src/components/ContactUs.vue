@@ -49,10 +49,13 @@
             <i class="la la-map-marker fs-2"></i>
           </div>
           <div class="col-10">
-            <h4 class="fs-6">العنوان | Registered Address</h4>
-            <p class="fs-6 mb-1">النجف الأشرف - المدينة القديمة - شارع الرسول، العراق</p>
+            <h4 class="fs-6">العنوان المسجل | Registered Address</h4>
+            <p class="fs-6 mb-1">
+              النجف الأشرف، شارع الرابطة، مجاور الحسينية الأعسمية، دار 50، زقاق 1، محلة 214، العراق
+            </p>
             <p class="fs-6 mb-0 text-end" dir="ltr">
-              Al-Rasool Street, Old City, Al-Najaf, Iraq
+              House 50, Alley 1, Mahalla 214, Al-Rabita Street, next to Al-Husseiniya Al-A'samiya,
+              Al-Najaf 54001, Iraq
             </p>
           </div>
         </div>
