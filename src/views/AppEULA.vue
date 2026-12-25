@@ -232,7 +232,7 @@
         <h4>5. Termination:</h4>
         <br />
         <p>
-          Company may terminate this Agreement at any time for any reason, with or without notice.
+          The foundation may terminate this Agreement at any time for any reason, with or without notice.
           Upon termination, the license granted to you shall automatically terminate, and you shall
           immediately cease all use of the App.
         </p>
@@ -242,7 +242,7 @@
         <br />
         <p>
           The App is provided "as is" without warranty of any kind. To the maximum extent permitted
-          by applicable law, Company disclaims all warranties, whether express, implied, or
+          by applicable law, the foundation disclaims all warranties, whether express, implied, or
           statutory, including but not limited to warranties of merchantability, fitness for a
           particular purpose, and non-infringement.
         </p>
@@ -251,7 +251,7 @@
         <h4>7. Limitation of Liability:</h4>
         <br />
         <p>
-          In no event shall Company be liable for any indirect, incidental, special, consequential,
+          In no event shall the foundation be liable for any indirect, incidental, special, consequential,
           or punitive damages, or any loss of profits or revenues, whether incurred directly or
           indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from
           your use of the App.
@@ -269,7 +269,7 @@
         <h4>9. Changes to this Agreement:</h4>
         <br />
         <p>
-          Company reserves the right to modify or amend this Agreement at any time. Changes will be
+          The foundation reserves the right to modify or amend this Agreement at any time. Changes will be
           effective upon posting to the App or our website. Your continued use of the App after
           changes to this Agreement constitutes your acceptance of the modified terms.
         </p>
@@ -321,7 +321,7 @@
         <p>
           You are solely responsible for the content you upload, post, or transmit through the App.
           You agree not to impersonate any person or entity, and you agree not to use the App to
-          promote or engage in any illegal activities. Company reserves the right to investigate and
+          promote or engage in any illegal activities. The foundation reserves the right to investigate and
           take appropriate legal action against anyone who violates these guidelines or engages in
           inappropriate conduct.
         </p>
@@ -340,7 +340,7 @@
         <h4>16. Updates to the Application:</h4>
         <br />
         <p>
-          The Company may from time to time provide enhancements or improvements to the
+          The foundation may from time to time provide enhancements or improvements to the
           features/functionality of the Application, which may include patches, bug fixes, updates,
           upgrades and other modifications. Updates may modify or delete certain features and/or
           functionalities of the Application. You agree that the foundation has no obligation to (1)
