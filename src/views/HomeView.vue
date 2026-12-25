@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import MyHero from '../components/MyHero.vue'
+import OfficialRegistration from '../components/OfficialRegistration.vue'
 import AboutUs from '../components/AboutUs.vue'
 import MyProjects from '../components/MyProjects.vue'
 import OurValues from '../components/OurValues.vue'
@@ -17,11 +18,12 @@ export default defineComponent({})
 
 <template>
   <MyHero />
+  <OfficialRegistration />
   <AboutUs />
   <MyProjects />
-  <OurValues />
-  <OurServices />
   <OurAdvantage />
+  <OurServices />
+  <OurValues />
   <ReadyTo />
   <ContactUs />
 </template>

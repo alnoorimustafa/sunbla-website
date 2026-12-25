@@ -3,6 +3,7 @@
     <div class="wrap columns">
       <div>
         <img src="/logo-256.png" alt="" width="72" height="70" loading="lazy" />
+        <img src="/name.svg" alt="مؤسسة سنبلة الحياة" width="364" height="59" class="wordmark" />
         <p class="name">مؤسسة سنبلة الحياة للخدمات العامة والصحية</p>
         <p class="name follow" dir="ltr" lang="en">
           SUNBULAT AL-HAYAT FOUNDATION FOR PUBLIC AND HEALTH SERVICES
@@ -95,6 +96,13 @@ p {
 
 .name {
   font-family: bld, sans-serif;
+}
+
+.wordmark {
+  display: block;
+  width: auto;
+  height: 2rem;
+  margin-top: 1rem;
 }
 
 img + .name {

@@ -17,7 +17,7 @@ watch(
     <div class="wrap bar">
       <router-link to="/" class="brand">
         <img src="/logo-256.png" alt="" width="56" height="55" />
-        <span>سنبلة الحياة</span>
+        <img src="/name.svg" alt="مؤسسة سنبلة الحياة" width="364" height="59" class="wordmark" />
       </router-link>
       <button
         type="button"
@@ -68,10 +68,12 @@ watch(
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: var(--ink);
-  font-family: bld, sans-serif;
-  font-size: var(--text-lg);
   text-decoration: none;
+}
+
+.wordmark {
+  width: auto;
+  height: clamp(1.375rem, 7.5vw, 1.75rem);
 }
 
 .toggle {

@@ -42,7 +42,7 @@ h1 {
 
 .triangle {
   width: 100%;
-  max-width: 30rem;
+  max-width: 13rem;
   margin-inline: auto;
   height: auto;
 }
@@ -50,6 +50,10 @@ h1 {
 @media (min-width: 62rem) {
   .hero {
     grid-template-columns: 7fr 5fr;
+  }
+
+  .triangle {
+    max-width: 30rem;
   }
 }
 </style>

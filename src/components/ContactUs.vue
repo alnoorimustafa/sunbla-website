@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import { useRoute } from 'vue-router'
 
-// Used both as the last home page section and as the /contact-us page.
+// Used both as the last home page section and as the /contact-us page. The home page
+// shows the registration details in OfficialRegistration, so they are left out there.
 const isPage = useRoute().path === '/contact-us'
 </script>
 
@@ -14,7 +15,7 @@ const isPage = useRoute().path === '/contact-us'
           <span lang="en">Contact Us</span>
         </component>
         <p class="lead">نحن متاحون دائما للتواصل معك وسماع افكارك</p>
-        <div class="legal">
+        <div v-if="isPage" class="legal">
           <p class="name">مؤسسة سنبلة الحياة للخدمات العامة والصحية</p>
           <div dir="ltr" lang="en" class="follow">
             <p class="name">SUNBULAT AL-HAYAT FOUNDATION FOR PUBLIC AND HEALTH SERVICES</p>
@@ -50,7 +51,7 @@ const isPage = useRoute().path === '/contact-us'
             </p>
           </dd>
         </div>
-        <div>
+        <div v-if="isPage">
           <dt>
             <i class="la la-certificate" aria-hidden="true"></i>رقم التسجيل الرسمي | Registration
             Number
