@@ -21,7 +21,6 @@
   --green-deep: #34481a;
   --green-tint: #f3f6ee;
   --gold: #ffc200;
-  --gold-deep: #8f6900;
   --blue: #0090b2;
   --blue-deep: #00708a;
   --ink: #1f2915;
@@ -149,17 +148,12 @@ a:hover {
 
 .label {
   margin: 0 0 0.5rem;
-  color: var(--gold-deep);
+  color: var(--gold);
   font-size: 1rem;
 }
 
 .label + h2 {
   margin-top: 0;
-}
-
-/* Dark sections can carry the brand gold itself. */
-.on-dark .label {
-  color: var(--gold);
 }
 
 /* Gold would disappear on the gold band. */
