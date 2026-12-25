@@ -47,6 +47,11 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Bootstrap animates scrolling, which drags the whole page past on Back and page changes. */
+:root {
+  scroll-behavior: auto;
+}
+
 body {
   color: var(--ink);
   background: var(--white);

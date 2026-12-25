@@ -1,14 +1,20 @@
 <template>
   <section class="wrap hero">
     <div>
-      <h1>ننظر من زاوية أخرى ونفكر باسلوب مختلف</h1>
+      <h1>ننظر من زاوية أخرى ونفكر بأسلوب مختلف</h1>
+      <p class="identity">
+        <strong>مؤسسة سنبلة الحياة للخدمات العامة والصحية</strong>
+        منظمة غير حكومية مسجلة في العراق، تأسست عام 2021
+      </p>
       <p class="lead">
-        نحاول مقاربة حلول المشاكل الاجتماعية في اطار جديد ونعمل على علاجها بأسلوب مبتكر لتغيير
+        نحاول مقاربة حلول المشاكل الاجتماعية في إطار جديد ونعمل على علاجها بأسلوب مبتكر لتغيير
         إيجابي ومستدام في المجتمع
       </p>
       <div class="actions">
-        <router-link to="/projects" class="button">برامجنا</router-link>
-        <router-link to="/contact-us" class="button button--outline">تواصل معنا</router-link>
+        <router-link :to="{ path: '/', hash: '#registration' }" class="button">
+          شهادة التسجيل
+        </router-link>
+        <router-link to="/projects" class="button button--outline">برامجنا</router-link>
       </div>
     </div>
     <img src="/triangle.png" alt="" width="1052" height="954" class="triangle" />
@@ -28,8 +34,16 @@ h1 {
   font-size: var(--text-3xl);
 }
 
+.identity {
+  margin: 1.5rem 0 0;
+}
+
+.identity strong {
+  display: block;
+}
+
 .lead {
-  margin-top: 1.5rem;
+  margin-top: 1rem;
   color: var(--ink-soft);
 }
 

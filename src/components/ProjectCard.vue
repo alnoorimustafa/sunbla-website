@@ -1,15 +1,23 @@
 <script setup lang="ts">
-defineProps<{ title: string; subtitle: string; image: string; link: string }>()
+defineProps<{
+  title: string
+  subtitle: string
+  image: string
+  link: string
+  heading: 'h2' | 'h3'
+  status?: string
+}>()
 </script>
 
 <template>
   <article>
     <img :src="image" alt="" loading="lazy" />
-    <h2>
+    <component :is="heading" class="title">
       <router-link :to="link">{{ title }}</router-link>
-    </h2>
+    </component>
+    <p v-if="status" class="status">{{ status }}</p>
     <p>{{ subtitle }}</p>
-    <span class="more" aria-hidden="true">اعرف اكثر</span>
+    <span class="more" aria-hidden="true">اعرف أكثر</span>
   </article>
 </template>
 
@@ -31,18 +39,18 @@ img[src='/app.png'] {
   object-fit: contain;
 }
 
-h2 {
+.title {
   margin: 1.5rem 0 0.5rem;
   font-size: var(--text-xl);
 }
 
-h2 a {
+.title a {
   color: var(--ink);
   text-decoration: none;
 }
 
 /* The whole tile is one link. */
-h2 a::after {
+.title a::after {
   position: absolute;
   inset: 0;
   content: '';
@@ -52,6 +60,15 @@ p {
   max-width: 34rem;
   margin: 0 0 0.75rem;
   color: var(--ink-soft);
+}
+
+.status {
+  width: fit-content;
+  padding: 0.125rem 0.75rem;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  color: var(--green);
+  font-size: var(--text-sm);
 }
 
 .more {

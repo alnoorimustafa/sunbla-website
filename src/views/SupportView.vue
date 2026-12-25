@@ -4,6 +4,6 @@ import PageShell from '../components/PageShell.vue'
 
 <template>
   <PageShell title="الدعم الفني">
-    <a class="button" href="mailto:info@sunbulatalhayat.org">ارسال رسالة للدعم الفني</a>
+    <a class="button" href="mailto:info@sunbulatalhayat.org">إرسال رسالة للدعم الفني</a>
   </PageShell>
 </template>

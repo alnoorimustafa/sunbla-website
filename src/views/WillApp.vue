@@ -3,7 +3,7 @@ import PageShell from '../components/PageShell.vue'
 </script>
 
 <template>
-  <PageShell title="الوصية الالكترونية" image="/will.png">
+  <PageShell title="الوصية الإلكترونية" image="/will.png">
     <div class="prose">
       <p>
         مشروع تعمل عليه مؤسسة سنبلة الحياة لتوفير بديل أسهل وأكثر أمانا لكتابة الوصية، انطلاقا من

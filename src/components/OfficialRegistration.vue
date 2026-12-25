@@ -1,5 +1,5 @@
 <template>
-  <section class="section registration">
+  <section id="registration" class="section registration">
     <div class="wrap layout">
       <div class="heading">
         <p class="label">التسجيل الرسمي</p>
@@ -79,7 +79,7 @@
         </a>
       </div>
 
-      <router-link to="/about-us" class="details">
+      <router-link :to="{ path: '/about-us', hash: '#legal' }" class="details">
         تفاصيل التسجيل الكاملة | Full registration details
       </router-link>
     </div>
