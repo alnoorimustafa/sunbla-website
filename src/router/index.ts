@@ -11,6 +11,7 @@ import OurAdvantageView from '@/views/OurAdvantageView.vue'
 import AppEULA from '@/views/AppEULA.vue'
 import SupportView from '@/views/SupportView.vue'
 import ContactUs from '@/components/ContactUs.vue'
+import NotFoundView from '@/views/NotFoundView.vue'
 import PetitionView from '@/views/PetitionView.vue'
 import layoutStore from '../utilities/layoutStore'
 import { focusQuietly } from '../utilities/focus'
@@ -21,7 +22,9 @@ const HOME_TITLE = document.title
 
 const router = createRouter({
   history: createWebHashHistory(),
-  scrollBehavior() {
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash }
     return { top: 0 }
   },
   routes: [
@@ -73,7 +76,7 @@ const router = createRouter({
       path: '/projects',
       component: MyProjects,
       meta: {
-        title: 'كيف نحاول التغيير ؟',
+        title: 'كيف نحاول التغيير؟',
         showHeader: true,
         showFooter: true
       }
@@ -82,7 +85,7 @@ const router = createRouter({
       path: '/will-app',
       component: WillApp,
       meta: {
-        title: 'الوصية الالكترونية',
+        title: 'الوصية الإلكترونية',
         showHeader: true,
         showFooter: true
       }
@@ -140,6 +143,15 @@ const router = createRouter({
         showHeader: false,
         showFooter: false
       }
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      component: NotFoundView,
+      meta: {
+        title: 'الصفحة غير موجودة',
+        showHeader: true,
+        showFooter: true
+      }
     }
   ]
 })
@@ -163,7 +175,10 @@ router.afterEach((to, from, failure) => {
 
   // Tell assistive technology that the page changed, except on the first load.
   if (from === START_LOCATION) return
-  nextTick(() => focusQuietly(document.querySelector('main h1') ?? document.querySelector('main')))
+  nextTick(() => {
+    const target = to.hash ? `main ${to.hash}` : 'main h1'
+    focusQuietly(document.querySelector<HTMLElement>(target) ?? document.querySelector('main'))
+  })
 })
 
 export default router

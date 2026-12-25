@@ -16,7 +16,7 @@ import PageShell from '../components/PageShell.vue'
       </p>
       <p>
         بعد مناقشات وجلسات كثيرة، أدركوا أن هناك عوائقا كبيرة في الطريقة التي يسعى بها الناس إلى
-        تحقيق أحلامهم ومشاريعهم سواء كانت انتاجية او خيرية. فبينما كان لديهم العديد من الأفكار
+        تحقيق أحلامهم ومشاريعهم سواء كانت إنتاجية أو خيرية. فبينما كان لديهم العديد من الأفكار
         والطموحات الرائعة، كانوا غالبًا يواجهون صعوبة في جذب الدعم الكافي.
       </p>
       <p>
@@ -33,17 +33,17 @@ import PageShell from '../components/PageShell.vue'
     </div>
 
     <section class="block">
-      <h2>فديو تعريفي | Introductory Video</h2>
+      <h2>فيديو تعريفي | Introductory Video</h2>
       <iframe
         src="https://www.youtube.com/embed/jmsIb63AOrY?si=t71s4TYsUdnkDwF3"
-        title="فديو تعريفي | Introductory Video"
+        title="فيديو تعريفي | Introductory Video"
         loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen
       ></iframe>
     </section>
 
-    <section class="block legal" dir="ltr" lang="en">
+    <section id="legal" class="block legal" dir="ltr" lang="en">
       <h2>Organization &amp; Legal Registration Details</h2>
       <p class="summary">
         <strong>SUNBULAT AL-HAYAT FOUNDATION FOR PUBLIC AND HEALTH SERVICES</strong> is a

@@ -49,7 +49,7 @@ interface Data {
   id: string
 }
 
-const RETRY_MESSAGE = 'تعذر تسجيل مشاركتك، الرجاء المحاولة مرة اخرى لاحقا'
+const RETRY_MESSAGE = 'تعذر تسجيل مشاركتك، الرجاء المحاولة مرة أخرى لاحقا'
 
 export default {
   data() {
@@ -213,11 +213,11 @@ export default {
             :disabled="signing"
           />
           <p id="phone-help" class="help">
-            نرجوا ادخال رقم موبايلك للتأكد من انك لست روبوت. رقم الموبايل سيبقى سريا ولا يمكن لاحد
+            نرجو إدخال رقم موبايلك للتأكد من أنك لست روبوت. رقم الموبايل سيبقى سريا ولا يمكن لأحد
             الاطلاع عليه
           </p>
           <p v-if="error || (clicked && !isValidPhoneNumber)" id="phone-error" class="error">
-            {{ error || 'الرجاء ادخال رقم موبايل صحيح يبدأ ب07 ويتكون من 11 رقم' }}
+            {{ error || 'الرجاء إدخال رقم موبايل صحيح يبدأ ب07 ويتكون من 11 رقم' }}
           </p>
           <button type="submit" class="button" :disabled="signing">
             {{ signing ? 'الرجاء الانتظار ...' : 'المشاركة في الحملة' }}
@@ -225,7 +225,7 @@ export default {
         </form>
       </div>
     </div>
-    <h1 v-if="!petitionData && !loading">لا يمكن ايجاد الحملة</h1>
+    <h1 v-if="!petitionData && !loading">لا يمكن إيجاد الحملة</h1>
     <p v-if="!petitionData && loading">جاري التحميل</p>
   </div>
 </template>

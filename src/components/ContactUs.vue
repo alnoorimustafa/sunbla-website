@@ -15,7 +15,7 @@ const isPage = useRoute().path === '/contact-us'
           تواصل معنا
           <span lang="en">Contact Us</span>
         </component>
-        <p class="lead">نحن متاحون دائما للتواصل معك وسماع افكارك</p>
+        <p class="lead">نحن متاحون دائما للتواصل معك وسماع أفكارك</p>
         <div v-if="isPage" class="legal">
           <p class="name">مؤسسة سنبلة الحياة للخدمات العامة والصحية</p>
           <div dir="ltr" lang="en" class="follow">
