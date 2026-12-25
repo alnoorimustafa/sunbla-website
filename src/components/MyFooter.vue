@@ -100,12 +100,9 @@
                 </router-link>
               </li>
               <li class="mb-1">
-                <router-link
-                  to="/app/privacy"
-                  class="text-muted text-decoration-none footer-detail"
-                >
+                <a href="/privacy.html" class="text-muted text-decoration-none footer-detail">
                   سياسة الخصوصية | Privacy Policy
-                </router-link>
+                </a>
               </li>
               <li>
                 <router-link to="/app/EULA" class="text-muted text-decoration-none footer-detail">

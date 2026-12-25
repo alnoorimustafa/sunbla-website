@@ -24,11 +24,9 @@ export default {
         <p class="mb-4 text-secondary">
           {{ subtitle }}
         </p>
-        <div :class="showBtn ? '' : 'd-none'">
-          <router-link :to="link || ''">
-            <a href="" class="btn blue text-white mb-4">اعرف اكثر</a>
-          </router-link>
-        </div>
+        <router-link v-if="showBtn && link" :to="link" class="btn blue text-white mb-4">
+          اعرف اكثر
+        </router-link>
       </div>
     </div>
   </div>

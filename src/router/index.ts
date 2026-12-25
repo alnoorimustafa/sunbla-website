@@ -7,7 +7,6 @@ import HealthGovernance from '@/views/HealthGovernance.vue'
 import WillApp from '@/views/WillApp.vue'
 import MyProjects from '@/components/MyProjects.vue'
 import OurAdvantageView from '@/views/OurAdvantageView.vue'
-import AppPrivacy from '@/views/AppPrivacy.vue'
 import AppEULA from '@/views/AppEULA.vue'
 import SupportView from '@/views/SupportView.vue'
 import ContactUs from '@/components/ContactUs.vue'
@@ -85,11 +84,13 @@ const router = createRouter({
       }
     },
     {
+      // The policy lives in public/privacy.html so it is readable without JavaScript.
+      // Keep this route: the old address is already published.
       path: '/app/privacy',
-      component: AppPrivacy,
-      meta: {
-        showHeader: true,
-        showFooter: true
+      component: HomeView,
+      beforeEnter() {
+        window.location.replace('/privacy.html')
+        return false
       }
     },
     {

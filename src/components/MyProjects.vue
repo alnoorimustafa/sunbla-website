@@ -22,7 +22,7 @@ export default defineComponent({
           title="القرض الحسن"
           subtitle="نموذج تمويل إسلامي يهدف إلى دعم مشاريع الشباب الإنتاجية كبديل اخلاقي ومبتكر للقروض التقليدية."
           image="coin-wooden-table.jpg"
-          link="qarth-hasan"
+          link="/qarth-hasan"
         />
         <hr />
         <ContentBlock
@@ -30,7 +30,7 @@ export default defineComponent({
           title="منصة سنبلة"
           subtitle="منصة جمع التواقيع الإلكترونية تسهل تنظيم حملات جمع التواقيع عبر الإنترنت لدعم قضايا معينة وزيادة الوعي والتأثير الاجتماعي."
           image="app.png"
-          link="app"
+          link="/app"
         />
       </div>
       <hr />
@@ -40,7 +40,7 @@ export default defineComponent({
           title="حوكمة التبرع الصحي"
           subtitle="تنظيم حركة تبرعات المجال الصحي ومنع هدرها في دهاليز المنظومة الصحية الحكومية والاهلية."
           image="drugs.jpg"
-          link="health-governance"
+          link="/health-governance"
         />
         <hr />
         <ContentBlock
@@ -48,7 +48,7 @@ export default defineComponent({
           title="الوصية الالكترونية"
           subtitle='انطلاقا من حديث النبي (ص) : "من مات بغير وصية مات ميتة جاهلية"، نعمل على مشروع الوصية الالكترونية لتوفر بديلا اسهل واكثر امانا لكتابة الوصية.'
           image="will.png"
-          link="will-app"
+          link="/will-app"
         />
       </div>
     </div>

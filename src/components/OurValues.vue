@@ -44,14 +44,14 @@ export default defineComponent({
         <MyCard
           :my-class="myClass"
           title="الشفافية"
-          subtitle="المشاكل التقليدية قد تتطلب حلولا غير تقليدية"
+          subtitle="انتاج تقارير واضحة وشفافة تنشر دوريا حول النشاطات والاداء والتعاملات المالية"
         />
       </div>
       <div class="row justify-content-around">
         <MyCard
           :my-class="myClass"
           title="الابتكار"
-          subtitle="انتاج تقارير واضحة وشفافة تنشر دوريا حول النشاطات والاداء والتعاملات المالية"
+          subtitle="المشاكل التقليدية قد تتطلب حلولا غير تقليدية"
         />
         <MyCard
           :my-class="myClass"

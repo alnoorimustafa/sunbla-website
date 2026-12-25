@@ -45,7 +45,7 @@
         <br />
         <p>
           باستخدام التطبيق ، فإنك توافق على جمع واستخدام ومشاركة بياناتك كما هو موضح في سياسة
-          الخصوصية الخاصة بنا https://sunbulatalhayat.org/#/app/privacy. نحن ملتزمون بحماية خصوصيتك وضمان
+          الخصوصية الخاصة بنا https://sunbulatalhayat.org/privacy.html. نحن ملتزمون بحماية خصوصيتك وضمان
           أمن معلوماتك الشخصية.
         </p>
       </div>
@@ -224,7 +224,7 @@
         <br />
         <p>
           By using the App, you agree to the collection, use, and sharing of your data as described
-          in our Privacy Policy https://sunbulatalhayat.org/#/app/privacy. We are committed to protecting
+          in our Privacy Policy https://sunbulatalhayat.org/privacy.html. We are committed to protecting
           your privacy and ensuring the security of your personal information.
         </p>
       </div>
