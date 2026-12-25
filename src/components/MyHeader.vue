@@ -53,7 +53,7 @@ watch(
 <style scoped>
 .header {
   border-bottom: 1px solid var(--line);
-  background: #fff;
+  background: var(--white);
 }
 
 .bar {
@@ -68,11 +68,13 @@ watch(
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  max-width: 100%;
   text-decoration: none;
 }
 
 .wordmark {
   width: auto;
+  min-width: 0;
   height: clamp(1.375rem, 7.5vw, 1.75rem);
 }
 
@@ -135,6 +137,23 @@ watch(
 
   .contact {
     margin-top: 0;
+  }
+}
+
+/* Enlarged text: keep the logo and the menu button on one row. */
+@container (max-width: 18rem) {
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .wordmark {
+    height: 0.9rem;
+    object-fit: contain;
+    object-position: right;
+  }
+
+  .toggle {
+    width: 2rem;
   }
 }
 </style>

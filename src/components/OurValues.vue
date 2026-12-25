@@ -43,7 +43,7 @@ dl > div {
   display: grid;
   gap: 0.25rem 1.5rem;
   padding-block: 1.25rem;
-  border-top: 1px solid rgb(255 255 255 / 0.22);
+  border-top: 1px solid var(--line-on-green-deep);
 }
 
 dt {

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { useRoute } from 'vue-router'
+import AppIcon from './AppIcon.vue'
 
 // Used both as the last home page section and as the /contact-us page. The home page
 // shows the registration details in OfficialRegistration, so they are left out there.
@@ -26,7 +27,7 @@ const isPage = useRoute().path === '/contact-us'
       </div>
       <dl>
         <div>
-          <dt><i class="la la-envelope" aria-hidden="true"></i>البريد الإلكتروني | Email</dt>
+          <dt><AppIcon name="envelope" />البريد الإلكتروني | Email</dt>
           <dd>
             <a href="mailto:info@sunbulatalhayat.org" class="primary" dir="ltr">
               info@sunbulatalhayat.org
@@ -34,13 +35,11 @@ const isPage = useRoute().path === '/contact-us'
           </dd>
         </div>
         <div>
-          <dt><i class="la la-phone" aria-hidden="true"></i>الهاتف | Phone</dt>
+          <dt><AppIcon name="phone" />الهاتف | Phone</dt>
           <dd><a href="tel:+9647854041609" class="primary" dir="ltr">+964 785 404 1609</a></dd>
         </div>
         <div>
-          <dt>
-            <i class="la la-map-marker" aria-hidden="true"></i>العنوان المسجل | Registered Address
-          </dt>
+          <dt><AppIcon name="map-marker" />العنوان المسجل | Registered Address</dt>
           <dd>
             <a href="https://goo.gl/maps/E3u4eBF6at4qD2Cu5">
               النجف الأشرف، شارع الرابطة، مجاور الحسينية الأعسمية، دار 50، زقاق 1، محلة 214، العراق
@@ -52,10 +51,7 @@ const isPage = useRoute().path === '/contact-us'
           </dd>
         </div>
         <div v-if="isPage">
-          <dt>
-            <i class="la la-certificate" aria-hidden="true"></i>رقم التسجيل الرسمي | Registration
-            Number
-          </dt>
+          <dt><AppIcon name="certificate" />رقم التسجيل الرسمي | Registration Number</dt>
           <dd>
             رقم شهادة التسجيل: 1ML2112001 | رقم الإجازة: 5092
             <p dir="ltr" lang="en" class="follow">
@@ -97,7 +93,7 @@ dl {
 
 dl > div {
   padding-block: 1.5rem;
-  border-top: 1px solid rgb(255 255 255 / 0.35);
+  border-top: 1px solid var(--line-on-green);
 }
 
 dl > div:first-child {
@@ -114,7 +110,7 @@ dt {
   font-weight: 400;
 }
 
-dt i {
+dt .icon {
   font-size: 1.75rem;
 }
 

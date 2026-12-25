@@ -1,3 +1,7 @@
+<script lang="ts" setup>
+import AppIcon from './AppIcon.vue'
+</script>
+
 <template>
   <footer>
     <div class="wrap columns">
@@ -46,16 +50,16 @@
             href="https://www.facebook.com/people/%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%B3%D9%86%D8%A8%D9%84%D8%A9-%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9/100080189049993/"
             aria-label="Facebook"
           >
-            <i class="lab la-facebook" aria-hidden="true"></i>
+            <AppIcon name="facebook" />
           </a>
           <a
             href="https://www.instagram.com/sunbla_alhayat/?igshid=YmMyMTA2M2Y="
             aria-label="Instagram"
           >
-            <i class="lab la-instagram" aria-hidden="true"></i>
+            <AppIcon name="instagram" />
           </a>
           <a href="https://www.youtube.com/channel/UCEYuc-D4zX5BUmTYq5xXK4A" aria-label="YouTube">
-            <i class="lab la-youtube" aria-hidden="true"></i>
+            <AppIcon name="youtube" />
           </a>
         </div>
       </div>
@@ -81,6 +85,7 @@ footer {
 
 .columns {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem clamp(2rem, 5vw, 4.5rem);
   padding-block: clamp(3rem, 6vw, 4.5rem);
 }
@@ -124,6 +129,11 @@ a {
   color: var(--ink);
 }
 
+/* Taller tap area for the phone and email links; inline padding moves nothing. */
+p a {
+  padding-block: 0.25rem;
+}
+
 .social {
   display: flex;
   gap: 0.5rem;
@@ -147,6 +157,15 @@ a {
 @media (min-width: 62rem) {
   .columns {
     grid-template-columns: 4fr 5fr 4fr;
+  }
+}
+
+/* Enlarged text: the name shrinks to fit the screen. */
+@container (max-width: 18rem) {
+  .wordmark {
+    max-width: 100%;
+    object-fit: contain;
+    object-position: right;
   }
 }
 </style>

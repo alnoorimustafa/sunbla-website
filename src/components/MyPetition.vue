@@ -298,18 +298,18 @@ input {
   width: 100%;
   min-height: 3rem;
   padding-inline: 1rem;
-  border: 1px solid #7b866d;
+  border: 1px solid var(--field-line);
   border-radius: 8px;
   color: var(--ink);
-  background: #fff;
+  background: var(--white);
 }
 
 input::placeholder {
-  color: #67725a;
+  color: var(--placeholder);
 }
 
 input[aria-invalid='true'] {
-  border-color: #b3261e;
+  border-color: var(--error);
 }
 
 .help {
@@ -319,6 +319,13 @@ input[aria-invalid='true'] {
 }
 
 .error {
-  color: #b3261e;
+  color: var(--error);
+}
+
+/* Enlarged text: the label column would leave no room for the value. */
+@container (max-width: 18rem) {
+  dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

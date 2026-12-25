@@ -87,4 +87,12 @@ li p {
     align-self: start;
   }
 }
+
+/* Enlarged text: the icon moves above the text so the words have the full width. */
+@container (max-width: 18rem) {
+  li {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
 </style>

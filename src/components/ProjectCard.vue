@@ -27,7 +27,7 @@ img {
 
 /* Has text up to its edges, so it is fitted rather than cropped. */
 img[src='/app.png'] {
-  background: #ededed;
+  background: var(--image-ground);
   object-fit: contain;
 }
 

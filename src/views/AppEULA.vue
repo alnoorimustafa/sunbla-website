@@ -144,7 +144,7 @@ import PageShell from '../components/PageShell.vue'
       </p>
     </div>
     <div class="prose english" dir="ltr" lang="en">
-      <h1>END-USER LICENSE AGREEMENT (EULA) FOR Sunbla Platform</h1>
+      <h2 class="title">END-USER LICENSE AGREEMENT (EULA) FOR Sunbla Platform</h2>
       <p>
         This End-User License Agreement ("Agreement") is a legal agreement between you (referred to
         as "you" or "End User") and SUNBULAT AL-HAYAT FOUNDATION FOR PUBLIC AND HEALTH SERVICES
@@ -301,8 +301,9 @@ import PageShell from '../components/PageShell.vue'
   border-top: 1px solid var(--line);
 }
 
-.english h1 {
+.english .title {
   margin: 0 0 2rem;
   color: var(--green);
+  font-size: var(--text-2xl);
 }
 </style>

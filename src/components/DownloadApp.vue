@@ -30,4 +30,12 @@ img {
   width: auto;
   height: 3.25rem;
 }
+
+/* Enlarged text: the badges shrink to fit the screen. */
+@container (max-width: 18rem) {
+  img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
 </style>
