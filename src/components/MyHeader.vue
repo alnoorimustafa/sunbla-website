@@ -1,52 +1,138 @@
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const open = ref(false)
+
+// The page does not reload between routes, so the menu has to close itself.
+watch(
+  () => route.fullPath,
+  () => (open.value = false)
+)
+</script>
+
 <template>
-  <div>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-      <div class="container">
-        <a class="navbar-brand" href="#">
-          <img src="/logo.png" alt="Logo" width="40" />
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
-          <ul class="navbar-nav">
-            <router-link to="/" class="text-decoration-none">
-              <li class="nav-item">
-                <a class="nav-link">الصفحة الرئيسية</a>
-              </li>
-            </router-link>
-            <router-link to="/about-us" class="text-decoration-none">
-              <li class="nav-item">
-                <a class="nav-link">قصتنا | About</a>
-              </li>
-            </router-link>
-            <router-link to="/projects" class="text-decoration-none">
-              <li class="nav-item">
-                <a class="nav-link">برامجنا</a>
-              </li>
-            </router-link>
-            <router-link to="/our-advantage" class="text-decoration-none">
-              <li class="nav-item">
-                <a class="nav-link">ميزتنا</a>
-              </li>
-            </router-link>
-            <!-- Add more nav links here -->
-          </ul>
-          <router-link to="/contact-us" class="text-decoration-none">
-            <div class="navbar-nav">
-              <a class="nav-link">تواصل | Contact</a>
-            </div>
-          </router-link>
-        </div>
-      </div>
-    </nav>
-  </div>
+  <header class="header" @keydown.esc="open = false">
+    <div class="wrap bar">
+      <router-link to="/" class="brand">
+        <img src="/logo-256.png" alt="" width="56" height="55" />
+        <span>سنبلة الحياة</span>
+      </router-link>
+      <button
+        type="button"
+        class="toggle"
+        aria-controls="site-nav"
+        :aria-expanded="open"
+        :aria-label="open ? 'إغلاق القائمة' : 'فتح القائمة'"
+        @click="open = !open"
+      >
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path
+            :d="open ? 'M5 5l14 14M19 5L5 19' : 'M3 6h18M3 12h18M3 18h18'"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+      <nav id="site-nav" class="nav" :class="{ open }" aria-label="القائمة الرئيسية">
+        <router-link to="/" class="item">الصفحة الرئيسية</router-link>
+        <router-link to="/about-us" class="item">قصتنا | About</router-link>
+        <router-link to="/projects" class="item">برامجنا</router-link>
+        <router-link to="/our-advantage" class="item">ميزتنا</router-link>
+        <router-link to="/contact-us" class="button button--outline contact">
+          تواصل | Contact
+        </router-link>
+      </nav>
+    </div>
+  </header>
 </template>
+
+<style scoped>
+.header {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+  font-family: bld, sans-serif;
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  color: var(--ink);
+  background: none;
+}
+
+.nav {
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+  padding-block: 0.75rem 1rem;
+}
+
+.nav.open {
+  display: flex;
+}
+
+.item {
+  padding-block: 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.item:hover {
+  color: var(--blue-deep);
+}
+
+.item.router-link-exact-active {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.5em;
+}
+
+.contact {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 62rem) {
+  .toggle {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    padding: 0;
+  }
+
+  .contact {
+    margin-top: 0;
+  }
+}
+</style>

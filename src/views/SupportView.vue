@@ -1,10 +1,9 @@
+<script setup lang="ts">
+import PageShell from '../components/PageShell.vue'
+</script>
+
 <template>
-  <div class="container mt-5">
-    <router-link to="/">
-      <a class="btn btn-dark mb-5">الرجوع</a>
-    </router-link>
-    <div>
-      <a class="btn btn-secondary" href="mailto:info@sunbulatalhayat.org"> ارسال رسالة للدعم الفني </a>
-    </div>
-  </div>
+  <PageShell title="الدعم الفني">
+    <a class="button" href="mailto:info@sunbulatalhayat.org">ارسال رسالة للدعم الفني</a>
+  </PageShell>
 </template>

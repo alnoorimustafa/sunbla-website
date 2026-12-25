@@ -49,6 +49,8 @@ interface Data {
   id: string
 }
 
+const RETRY_MESSAGE = 'تعذر تسجيل مشاركتك، الرجاء المحاولة مرة اخرى لاحقا'
+
 export default {
   data() {
     return {
@@ -83,12 +85,10 @@ export default {
   },
   methods: {
     async handleClick() {
-      if (this.phone.length > 11 || this.phone.length < 11) {
-        this.error = '  enter valid number  '
-        return
-      }
-      this.signing = true
       this.clicked = true
+      this.error = ''
+      if (!this.isValidPhoneNumber) return
+      this.signing = true
       const existUser = (await api.get(`users?filters[username][$eq]=${this.phone}`)) as Res
       try {
         if (existUser.data.length > 0) {
@@ -104,7 +104,7 @@ export default {
             localStorage.setItem(`${this.$route.params.id}`, `${this.$route.params.id}`)
             this.fetchPetitionData()
           } else {
-            this.error = 'please retry again later'
+            this.error = RETRY_MESSAGE
           }
         } else {
           const res = await api.post(`create-personal-user`, {
@@ -135,12 +135,14 @@ export default {
             localStorage.setItem(`${this.$route.params.id}`, `${this.$route.params.id}`)
             this.fetchPetitionData()
           } else {
-            this.error = 'please retry again later'
+            this.error = RETRY_MESSAGE
           }
         }
-        this.signing = false
       } catch (error) {
         console.log(error)
+        this.error = RETRY_MESSAGE
+      } finally {
+        this.signing = false
       }
     },
     async fetchPetitionData() {
@@ -162,96 +164,161 @@ export default {
 </script>
 
 <template>
-  <div class="container">
-    <div class="my-5">
-      <div v-if="petitionData && !loading">
-        <div class="d-flex align-items-center justify-content-center">
-          <h1 class="fs-2">حملة</h1>
-          <span class="fs-6 mx-2">رقم : {{ petitionData?.id }}</span>
+  <div class="petition">
+    <div v-if="petitionData && !loading">
+      <p class="number">حملة رقم : {{ petitionData.id }}</p>
+      <h1>{{ petitionData.title }}</h1>
+      <img v-if="petitionData.image?.url" :src="petitionData.image.url" alt="" />
+      <p class="description">{{ petitionData.description }}</p>
+      <dl>
+        <div>
+          <dt>المشاركون</dt>
+          <dd>{{ petitionData.signers }}</dd>
         </div>
-        <h3 class="text-center text-green">
-          {{ petitionData.title }}
-        </h3>
-        <div class="imageContainer my-5">
-          <img :src="petitionData.image?.url" class="" alt="" />
+        <div>
+          <dt>المنطقة</dt>
+          <dd>{{ petitionData.governorate.arName }}</dd>
         </div>
-        <p>
-          <span class="text-green">المشاركون :</span>
-          <span class="mx-1"> {{ petitionData.signers }} </span>
-        </p>
-        <p>
-          <span class="text-green">الوصف :</span>
-          <span class="mx-1"> {{ petitionData.description }} </span>
-        </p>
-        <p>
-          <span class="text-green">المنطقة :</span>
-          <span class="mx-1"> {{ petitionData.governorate.arName }} </span>
-        </p>
-        <p>
-          <span class="text-green">الفئة :</span>
-          <span class="mx-1"> {{ petitionData.category.arName }} </span>
-        </p>
-        <p>
-          <span class="text-green">تاريخ النشر :</span>
-          <span class="mx-1">
+        <div>
+          <dt>الفئة</dt>
+          <dd>{{ petitionData.category.arName }}</dd>
+        </div>
+        <div>
+          <dt>تاريخ النشر</dt>
+          <dd>
             {{
-              petitionData?.createdAt
-                ? new Date(petitionData?.publishedAt).toLocaleDateString()
-                : ''
+              petitionData.createdAt ? new Date(petitionData.publishedAt).toLocaleDateString() : ''
             }}
-          </span>
-        </p>
-        <p class="text-green d-inline">نرجوا ادخال رقم موبايلك للتأكد من انك لست روبوت</p>
-        -
-        <p class="text-green d-inline">رقم الموبايل سيبقى سريا ولا يمكن لاحد الاطلاع عليه</p>
-        <div class="my-5 text-center" v-if="!signing && !done && participated !== $route.params.id">
-          <input
-            maxlength="11"
-            minlength="11"
-            v-model="phone"
-            type="text"
-            class="form-control mb-4"
-            placeholder="رقم الموبايل"
-          />
-          <p v-if="!isValidPhoneNumber && clicked" style="color: red">
-            الرجاء ادخال رقم موبايل صحيح يبدأ ب07 ويتكون من 11 رقم
-          </p>
-          <div v-if="error" class="text-center text-danger">
-            <p>
-              {{ error }}
-            </p>
-          </div>
-          <button @click="handleClick" class="btn green text-white">المشاركة في الحملة</button>
+          </dd>
         </div>
-        <div v-else-if="signing && !done" class="text-center">
-          <p>الرجاء الانتظار ...</p>
-        </div>
-        <div v-else-if="done || participated === $route.params.id" class="text-center text-green">
+      </dl>
+      <div class="sign" aria-live="polite">
+        <div v-if="done || participated === $route.params.id">
           <p>تم المشاركة في الحملة بنجاح</p>
           <p>شكرا لك</p>
         </div>
-      </div>
-      <div class="text-center" v-if="!petitionData && !loading">
-        <h1 class="fs-2">لا يمكن ايجاد الحملة</h1>
-      </div>
-      <div v-if="!petitionData && loading" class="text-center">
-        <p>جاري التحميل</p>
+        <form v-else novalidate @submit.prevent="handleClick">
+          <label for="phone">رقم الموبايل</label>
+          <input
+            id="phone"
+            v-model="phone"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            maxlength="11"
+            dir="ltr"
+            placeholder="07XXXXXXXXX"
+            aria-describedby="phone-help phone-error"
+            :aria-invalid="clicked && !isValidPhoneNumber"
+            :disabled="signing"
+          />
+          <p id="phone-help" class="help">
+            نرجوا ادخال رقم موبايلك للتأكد من انك لست روبوت. رقم الموبايل سيبقى سريا ولا يمكن لاحد
+            الاطلاع عليه
+          </p>
+          <p v-if="error || (clicked && !isValidPhoneNumber)" id="phone-error" class="error">
+            {{ error || 'الرجاء ادخال رقم موبايل صحيح يبدأ ب07 ويتكون من 11 رقم' }}
+          </p>
+          <button type="submit" class="button" :disabled="signing">
+            {{ signing ? 'الرجاء الانتظار ...' : 'المشاركة في الحملة' }}
+          </button>
+        </form>
       </div>
     </div>
+    <h1 v-if="!petitionData && !loading">لا يمكن ايجاد الحملة</h1>
+    <p v-if="!petitionData && loading">جاري التحميل</p>
   </div>
 </template>
 
 <style scoped>
-.imageContainer {
-  width: 300px;
-  height: 300px;
-  margin: auto;
+.petition {
+  max-width: 40rem;
+  margin-inline: auto;
 }
+
+.number {
+  margin: 0 0 0.5rem;
+  color: var(--ink-soft);
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  color: var(--green);
+}
+
 img {
-  border: 1px;
-  border-style: solid;
-  border-color: #5a7830;
-  border-radius: 10px;
-  height: 100%;
+  width: 100%;
+  max-height: 26rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.description {
+  overflow-wrap: anywhere;
+}
+
+dl {
+  margin: 2rem 0;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+dt {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+dd {
+  margin: 0;
+}
+
+.sign {
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--green-tint);
+}
+
+.sign p:last-child {
+  margin-bottom: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: bld, sans-serif;
+}
+
+input {
+  width: 100%;
+  min-height: 3rem;
+  padding-inline: 1rem;
+  border: 1px solid #7b866d;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fff;
+}
+
+input::placeholder {
+  color: #67725a;
+}
+
+input[aria-invalid='true'] {
+  border-color: #b3261e;
+}
+
+.help {
+  margin: 0.75rem 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.error {
+  color: #b3261e;
 }
 </style>

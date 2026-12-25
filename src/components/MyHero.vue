@@ -1,26 +1,55 @@
 <template>
-  <div class="container">
-    <div class="row my-4 p-5 justify-content-between">
-      <div class="col-xxl-6 col-md-6 mt-4">
-        <h2 class="title">ننظر من زاوية أخرى ونفكر باسلوب مختلف</h2>
-        <p class="subtitle text-secondary fs-5">
-          نحاول مقاربة حلول المشاكل الاجتماعية في اطار جديد ونعمل على علاجها بأسلوب مبتكر لتغيير إيجابي
-          ومستدام في المجتمع
-        </p>
-      </div>
-      <div class="col-xxl-4 col-md-6 mt-4">
-        <img width="100%" src="/triangle.png" alt="Image" class="img-fluid image" />
+  <section class="wrap hero">
+    <div>
+      <h1>ننظر من زاوية أخرى ونفكر باسلوب مختلف</h1>
+      <p class="lead">
+        نحاول مقاربة حلول المشاكل الاجتماعية في اطار جديد ونعمل على علاجها بأسلوب مبتكر لتغيير
+        إيجابي ومستدام في المجتمع
+      </p>
+      <div class="actions">
+        <router-link to="/projects" class="button">برامجنا</router-link>
+        <router-link to="/contact-us" class="button button--outline">تواصل معنا</router-link>
       </div>
     </div>
-  </div>
+    <img src="/triangle.png" alt="" width="1052" height="954" class="triangle" />
+  </section>
 </template>
 
-<style>
-.title {
-  font-size: 48px;
+<style scoped>
+.hero {
+  display: grid;
+  align-items: center;
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 7vw, 6rem);
 }
-.image {
-  width: '100%';
-  align-self: center;
+
+h1 {
+  margin: 0;
+  font-size: var(--text-3xl);
+}
+
+.lead {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.triangle {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  height: auto;
+}
+
+@media (min-width: 62rem) {
+  .hero {
+    grid-template-columns: 7fr 5fr;
+  }
 }
 </style>

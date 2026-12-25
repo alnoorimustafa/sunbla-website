@@ -4,26 +4,41 @@ import DownloadApp from '../components/DownloadApp.vue'
 </script>
 
 <template>
-  <div>
-    <div class="imageConteiner text-center my-5">
-      <img src="/sunbla-p.png" alt="" width="100" />
-      <h2 class="text-center fs-3 mt-4 text-green">منصة سنبلة</h2>
+  <div class="wrap page">
+    <div class="app">
+      <img src="/sunbla-p.png" alt="" width="64" height="64" />
+      <span>منصة سنبلة</span>
     </div>
-    <hr />
-    <MyPetition></MyPetition>
-    <hr />
-    <div class="container p-5">
-      <download-app></download-app>
-    </div>
+    <MyPetition />
+    <DownloadApp class="download" />
   </div>
 </template>
 
 <style scoped>
-.imageContainer {
-  width: 100px;
-  height: 100px;
+.page {
+  padding-block: 1.5rem var(--section);
 }
-img {
-  border-radius: 20px;
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  font-family: bld, sans-serif;
+  font-size: var(--text-lg);
+}
+
+.app img {
+  border-radius: 14px;
+}
+
+.app,
+.download {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.download {
+  margin-top: 3.5rem;
 }
 </style>
