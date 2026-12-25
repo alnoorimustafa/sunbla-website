@@ -1,0 +1,351 @@
+@font-face {
+  font-family: med;
+  src: url(./fonts/Tajawal-Medium.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: bld;
+  src: url(./fonts/Alexandria-Bold.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: qrn;
+  src: url(./fonts/Amiri-Regular.woff2) format('woff2');
+  font-display: swap;
+}
+
+/* The brand colours come from the logo. The -deep and -ink steps exist so text
+   passes WCAG AA: brand gold and brand blue are too light to carry it. */
+:root {
+  --green: #5a7830;
+  --green-deep: #34481a;
+  --green-tint: #f3f6ee;
+  --gold: #ffc200;
+  --blue: #0090b2;
+  --blue-deep: #00708a;
+  --ink: #1f2915;
+  --ink-soft: #4e5a41;
+  --line: #d8dfcd;
+  --line-on-green: rgb(255 255 255 / 0.35);
+  --line-on-green-deep: rgb(255 255 255 / 0.22);
+  --white: #fff;
+  --image-ground: #ededed;
+  --field-line: #7b866d;
+  --placeholder: #67725a;
+  --error: #b3261e;
+
+  --text-sm: 0.9375rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.3rem + 1.9vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section: clamp(3.5rem, 8vw, 7rem);
+  --radius: 12px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  color: var(--ink);
+  background: var(--white);
+  font-family: med, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.75;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus, var(--blue-deep));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Focused by script (after a page change or the skip link), not by the visitor. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.site {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  container-type: inline-size;
+}
+
+/* Enlarged text on a phone: the page is under 18rem wide, which never
+   happens at the normal text size. Give words more room so none runs off the side. */
+@container (max-width: 18rem) {
+  .site > * {
+    --gutter: 0.75rem;
+    --text-3xl: 2rem;
+    hyphens: auto;
+  }
+
+  .site .button {
+    max-width: 100%;
+    padding-inline: 1rem;
+  }
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  inset-inline-start: var(--gutter);
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  color: var(--white);
+  background: var(--ink);
+}
+
+.skip:hover {
+  color: var(--white);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+strong {
+  font-family: bld, sans-serif;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+}
+
+p,
+dd,
+li {
+  text-wrap: pretty;
+}
+
+strong {
+  font-size: 0.94em;
+}
+
+a {
+  color: var(--blue-deep);
+  text-underline-offset: 0.3em;
+}
+
+a:hover {
+  color: var(--green-deep);
+}
+
+[dir='ltr'] {
+  text-align: left;
+}
+
+/* English that sits under its Arabic counterpart keeps the same edge. */
+[dir='ltr'].follow {
+  text-align: right;
+}
+
+/* Layout */
+.wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+/* Section heading beside its content; stacks on small screens. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+}
+
+@media (min-width: 62rem) {
+  .split {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+.split > h2,
+.split > h1 {
+  margin: 0;
+}
+
+.label {
+  margin: 0 0 0.5rem;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.label + h2 {
+  margin-top: 0;
+}
+
+/* Gold would disappear on the gold band. */
+.on-gold .label {
+  color: var(--ink);
+}
+
+.on-dark {
+  --focus: var(--gold);
+  color: var(--white);
+}
+
+.on-dark a:not(.button) {
+  color: var(--white);
+}
+
+.on-green {
+  background: var(--green);
+}
+
+.on-green-deep {
+  background: var(--green-deep);
+}
+
+.on-gold {
+  --focus: var(--ink);
+  background: var(--gold);
+}
+
+.lead {
+  max-width: 38rem;
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.75rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: var(--white);
+  background: var(--blue-deep);
+  font-family: med, sans-serif;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.button:hover {
+  color: var(--white);
+  background: #00566b;
+}
+
+.button:active {
+  background: #00485a;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.button--gold {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+.button--gold:hover,
+.button--gold:active {
+  color: var(--ink);
+  background: #ffd75c;
+}
+
+.button--dark {
+  background: var(--ink);
+}
+
+.button--dark:hover,
+.button--dark:active {
+  background: var(--green-deep);
+}
+
+.button--outline {
+  border-color: var(--blue-deep);
+  color: var(--blue-deep);
+  background: transparent;
+}
+
+.button--outline:hover,
+.button--outline:active {
+  color: var(--white);
+  background: var(--blue-deep);
+}
+
+/* Long-form reading */
+.prose {
+  max-width: 40rem;
+}
+
+.prose p {
+  margin: 0 0 1.25rem;
+}
+
+.prose h2 {
+  margin: 3.5rem 0 1.25rem;
+  font-size: var(--text-xl);
+}
+
+.prose ol {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: item;
+}
+
+.prose ol > li {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding-inline-start: 2.75rem;
+  counter-increment: item;
+}
+
+.prose ol > li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--green);
+  font-family: bld, sans-serif;
+  content: counter(item) '.';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

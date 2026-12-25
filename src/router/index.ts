@@ -1,4 +1,5 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { nextTick } from 'vue'
+import { START_LOCATION, createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import AboutUsView from '@/views/AboutUsView.vue'
 import QarthHasan from '@/views/QarthHasan.vue'
@@ -12,6 +13,11 @@ import SupportView from '@/views/SupportView.vue'
 import ContactUs from '@/components/ContactUs.vue'
 import PetitionView from '@/views/PetitionView.vue'
 import layoutStore from '../utilities/layoutStore'
+import { focusQuietly } from '../utilities/focus'
+
+const FOUNDATION = 'مؤسسة سنبلة الحياة للخدمات العامة والصحية'
+// The home page keeps the full title written in index.html.
+const HOME_TITLE = document.title
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -31,6 +37,7 @@ const router = createRouter({
       path: '/about-us',
       component: AboutUsView,
       meta: {
+        title: 'قصتنا',
         showHeader: true,
         showFooter: true
       }
@@ -39,6 +46,7 @@ const router = createRouter({
       path: '/qarth-hasan',
       component: QarthHasan,
       meta: {
+        title: 'القرض الحسن',
         showHeader: true,
         showFooter: true
       }
@@ -47,6 +55,7 @@ const router = createRouter({
       path: '/app',
       component: SunblaApp,
       meta: {
+        title: 'منصة سنبلة',
         showHeader: true,
         showFooter: true
       }
@@ -55,6 +64,7 @@ const router = createRouter({
       path: '/health-governance',
       component: HealthGovernance,
       meta: {
+        title: 'حوكمة التبرع الصحي',
         showHeader: true,
         showFooter: true
       }
@@ -63,6 +73,7 @@ const router = createRouter({
       path: '/projects',
       component: MyProjects,
       meta: {
+        title: 'كيف نحاول التغيير ؟',
         showHeader: true,
         showFooter: true
       }
@@ -71,6 +82,7 @@ const router = createRouter({
       path: '/will-app',
       component: WillApp,
       meta: {
+        title: 'الوصية الالكترونية',
         showHeader: true,
         showFooter: true
       }
@@ -79,6 +91,7 @@ const router = createRouter({
       path: '/our-advantage',
       component: OurAdvantageView,
       meta: {
+        title: 'ميزتنا',
         showHeader: true,
         showFooter: true
       }
@@ -97,6 +110,7 @@ const router = createRouter({
       path: '/app/EULA',
       component: AppEULA,
       meta: {
+        title: 'اتفاقية ترخيص المستخدم النهائي (EULA) لمنصة سنبلة',
         showHeader: true,
         showFooter: true
       }
@@ -105,6 +119,7 @@ const router = createRouter({
       path: '/contact-us',
       component: ContactUs,
       meta: {
+        title: 'تواصل معنا',
         showHeader: true,
         showFooter: true
       }
@@ -113,6 +128,7 @@ const router = createRouter({
       path: '/support',
       component: SupportView,
       meta: {
+        title: 'الدعم الفني',
         showHeader: true,
         showFooter: true
       }
@@ -137,6 +153,17 @@ router.beforeEach((to, from, next) => {
     layoutStore.showFooter = to.meta.showFooter as boolean
   }
   next()
+})
+
+router.afterEach((to, from, failure) => {
+  if (failure) return
+
+  const heading = to.params.id ? `حملة رقم : ${to.params.id}` : to.meta.title
+  document.title = heading ? `${heading} | ${FOUNDATION}` : HOME_TITLE
+
+  // Tell assistive technology that the page changed, except on the first load.
+  if (from === START_LOCATION) return
+  nextTick(() => focusQuietly(document.querySelector('main h1') ?? document.querySelector('main')))
 })
 
 export default router

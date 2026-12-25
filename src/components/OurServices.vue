@@ -1,58 +1,98 @@
 <script lang="ts" setup>
-import MyCard from './MyCard.vue'
-</script>
-
-<script lang="ts">
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  data() {
-    return {
-      testClass: 'col-lg-4 col-md-5 col-sm-10 mb-5'
-    }
+const services = [
+  {
+    icon: '/strategy.svg',
+    title: 'التخطيط الاستراتيجي',
+    text: 'تقوم المؤسسة بدراسة كل مشروع تتبناه بعمق لاستنباط رؤيته ثم تحويلها الى مجموعة من الاهداف المحددة والمتسلسة التي يمكن تحقيقها وقياسها ضمن جدول زمني معين لتكون هذه الخطة خارطة طريق لكل من القائمين عليه والمساهمين فيه'
+  },
+  {
+    icon: '/comms.svg',
+    title: 'التواصل المستمر',
+    text: 'تعهدت المؤسسة بالتواصل المستمر مع جميع الاطراف المرتبطة بمشاريعها لتضمن الشفافية الكاملة وجدوى مشاريعها على ارض الواقع، ولاستثمار مرونة المؤسسة في تغيير وتعديل نشاطها ليلائم المتطلبات المتغيرة للمشاريع لضمان استمرارها في افضل صورة'
+  },
+  {
+    icon: '/connect.svg',
+    title: 'حلقة الوصل',
+    text: 'يمتلك المؤسسون علاقات اجتماعية واسعة وجيدة مع شخصيات مؤثرة اجتماعيا من الناحية الدينية والسياسية والاقتصادية وتسعى المؤسسة لتكون نقطة التقاء هذه العلاقات في خدمة الأمة'
+  },
+  {
+    icon: '/stats.svg',
+    title: 'الدراسات والاحصائيات',
+    text: 'تلتزم المؤسسة بالشفافية الكاملة تجاه الجميع في ما يتعلق بالاموال والجهود المبذولة في مشاريعها، وتستثمر الطرق العلمية الحديثة في قياس وتقييم كل مشروع من مشاريعها'
   }
-})
+]
 </script>
 
 <template>
-  <div class="p-5 text-center">
-    <p class="text-gold fs-6">خدماتنا</p>
-    <h1 class="fs-2">ماذا توفر المؤسسة للمساهمين ؟</h1>
-
-    <div class="mt-5">
-      <div class="row justify-content-around">
-        <MyCard
-          :mute="true"
-          :my-class="testClass"
-          image="strategy.svg"
-          title="التخطيط الاستراتيجي"
-          subtitle="تقوم المؤسسة بدراسة كل مشروع تتبناه بعمق لاستنباط رؤيته ثم تحويلها الى مجموعة من الاهداف المحددة والمتسلسة التي يمكن تحقيقها وقياسها ضمن جدول زمني معين لتكون هذه الخطة خارطة طريق لكل من القائمين عليه والمساهمين فيه"
-        />
-
-        <MyCard
-          :mute="true"
-          :my-class="testClass"
-          image="comms.svg"
-          title="التواصل المستمر"
-          subtitle="تعهدت المؤسسة بالتواصل المستمر مع جميع الاطراف المرتبطة بمشاريعها لتضمن الشفافية الكاملة وجدوى مشاريعها على ارض الواقع، ولاستثمار مرونة المؤسسة في تغيير وتعديل نشاطها ليلائم المتطلبات المتغيرة للمشاريع لضمان استمرارها في افضل صورة"
-        />
+  <section class="section">
+    <div class="wrap split">
+      <div class="intro">
+        <p class="label">خدماتنا</p>
+        <h2>ماذا توفر المؤسسة للمساهمين ؟</h2>
       </div>
-      <div class="row justify-content-around">
-        <MyCard
-          :mute="true"
-          :my-class="testClass"
-          image="connect.svg"
-          title="حلقة الوصل"
-          subtitle="يمتلك المؤسسون علاقات اجتماعية واسعة وجيدة مع شخصيات مؤثرة اجتماعيا من الناحية الدينية والسياسية والاقتصادية وتسعى المؤسسة لتكون نقطة التقاء هذه العلاقات في خدمة الأمة"
-        />
-        <MyCard
-          :mute="true"
-          :my-class="testClass"
-          image="stats.svg"
-          title="الدراسات والاحصائيات"
-          subtitle="تلتزم المؤسسة بالشفافية الكاملة تجاه الجميع في ما يتعلق بالاموال والجهود المبذولة في مشاريعها، وتستثمر الطرق العلمية الحديثة في قياس وتقييم كل مشروع من مشاريعها"
-        />
-      </div>
+      <ul>
+        <li v-for="service in services" :key="service.title">
+          <img :src="service.icon" alt="" width="44" height="44" />
+          <div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.text }}</p>
+          </div>
+        </li>
+      </ul>
     </div>
-  </div>
+  </section>
 </template>
+
+<style scoped>
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  gap: 1.5rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+li:last-child {
+  padding-bottom: 0;
+}
+
+img {
+  flex: none;
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+}
+
+li p {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 62rem) {
+  .intro {
+    position: sticky;
+    top: 3rem;
+    align-self: start;
+  }
+}
+
+/* Enlarged text: the icon moves above the text so the words have the full width. */
+@container (max-width: 18rem) {
+  li {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+</style>

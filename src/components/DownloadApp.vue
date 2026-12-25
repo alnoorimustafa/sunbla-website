@@ -1,18 +1,41 @@
 <template>
-  <div class="justify-content-center text-center row m-auto">
-    <h6 class="fs-5 text-blue mb-4">نزل التطبيق</h6>
-    <div class="col-8 col-lg-2 col-md-6 col-sm-8 my-2">
-      <a class="m-auto" href="https://play.google.com/store/apps/details?id=com.petitionapp">
-        <img src="/google.png" alt="" width="100%" />
+  <section>
+    <h2>نزل التطبيق</h2>
+    <div class="stores">
+      <a href="https://play.google.com/store/apps/details?id=com.petitionapp">
+        <img src="/google.png" alt="Google Play" width="300" height="92" />
       </a>
-    </div>
-    <div class="col-8 col-lg-2 col-md-6 col-sm-8 my-2">
       <a
-        class="m-auto"
         href="https://apps.apple.com/us/app/%D9%85%D9%86%D8%B5%D8%A9-%D8%B3%D9%86%D8%A8%D9%84%D8%A9/id6450371068"
       >
-        <img src="/apple.png" alt="" width="100%" />
+        <img src="/apple.png" alt="App Store" width="284" height="92" />
       </a>
     </div>
-  </div>
+  </section>
 </template>
+
+<style scoped>
+h2 {
+  margin: 0 0 1rem;
+  font-size: var(--text-xl);
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+img {
+  width: auto;
+  height: 3.25rem;
+}
+
+/* Enlarged text: the badges shrink to fit the screen. */
+@container (max-width: 18rem) {
+  img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+</style>

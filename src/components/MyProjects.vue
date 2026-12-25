@@ -1,71 +1,69 @@
 <script lang="ts" setup>
-import ContentBlock from './ContentBlock.vue'
-</script>
+import ProjectCard from './ProjectCard.vue'
+import { useRoute } from 'vue-router'
 
-<script lang="ts">
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  // Component options
-})
+// Used both as a home page section and as the /projects page.
+const isPage = useRoute().path === '/projects'
 </script>
 
 <template>
-  <div class="p-5 text-center">
-    <p class="fs-6 text-gold">برامجنا</p>
-    <h1 class="fs-2">كيف نحاول التغيير ؟</h1>
-
-    <div class="mt-5">
-      <div class="row justify-content-around">
-        <ContentBlock
-          :showBtn="true"
+  <section class="section">
+    <div class="wrap">
+      <p class="label">برامجنا</p>
+      <component :is="isPage ? 'h1' : 'h2'" class="heading">كيف نحاول التغيير ؟</component>
+      <div class="programs">
+        <ProjectCard
           title="القرض الحسن"
           subtitle="نموذج تمويل إسلامي يهدف إلى دعم مشاريع الشباب الإنتاجية كبديل اخلاقي ومبتكر للقروض التقليدية."
-          image="coin-wooden-table.jpg"
+          image="/coin-wooden-table.jpg"
           link="/qarth-hasan"
         />
-        <hr />
-        <ContentBlock
-          :showBtn="true"
+        <ProjectCard
           title="منصة سنبلة"
           subtitle="منصة جمع التواقيع الإلكترونية تسهل تنظيم حملات جمع التواقيع عبر الإنترنت لدعم قضايا معينة وزيادة الوعي والتأثير الاجتماعي."
-          image="app.png"
+          image="/app.png"
           link="/app"
         />
-      </div>
-      <hr />
-      <div class="row justify-content-around">
-        <ContentBlock
-          :showBtn="true"
+        <ProjectCard
           title="حوكمة التبرع الصحي"
           subtitle="تنظيم حركة تبرعات المجال الصحي ومنع هدرها في دهاليز المنظومة الصحية الحكومية والاهلية."
-          image="drugs.jpg"
+          image="/drugs.jpg"
           link="/health-governance"
         />
-        <hr />
-        <ContentBlock
-          :showBtn="true"
+        <ProjectCard
           title="الوصية الالكترونية"
           subtitle='انطلاقا من حديث النبي (ص) : "من مات بغير وصية مات ميتة جاهلية"، نعمل على مشروع الوصية الالكترونية لتوفر بديلا اسهل واكثر امانا لكتابة الوصية.'
-          image="will.png"
+          image="/will.png"
           link="/will-app"
         />
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped>
-.content {
-  height: 500px;
-}
-.imageContainer {
-  height: 300px;
+.heading {
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
 }
 
-img {
-  height: 100%;
-  width: 100%;
-  object-fit: contain;
+.programs {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 48rem) {
+  .programs {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .programs > :nth-child(4n + 1),
+  .programs > :nth-child(4n) {
+    grid-column: span 7;
+  }
+
+  .programs > :nth-child(4n + 2),
+  .programs > :nth-child(4n + 3) {
+    grid-column: span 5;
+  }
 }
 </style>
